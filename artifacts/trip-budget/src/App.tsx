@@ -404,6 +404,86 @@ function Home() {
                         </div>
                       );
                     })}
+
+                    {/* Distribution bar */}
+                    <div className="pt-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Budget distribution
+                      </p>
+                      <div
+                        className="flex h-3 w-full rounded-full overflow-hidden gap-px"
+                        data-testid="distribution-bar"
+                      >
+                        {CATEGORIES.map(({ key, pctKey, color }) => {
+                          const pct = trip.result[pctKey] as number;
+                          return (
+                            <div
+                              key={key}
+                              className={`${color} transition-all duration-300`}
+                              style={{ width: `${Math.max(pct, 0)}%` }}
+                              title={`${key}: ${pct.toFixed(1)}%`}
+                            />
+                          );
+                        })}
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
+                        {CATEGORIES.map(({ key, label, color }) => (
+                          <span key={key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <span className={`inline-block w-2 h-2 rounded-full ${color}`} />
+                            {label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Per day snapshot */}
+                    <div className="pt-2 border-t">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                        Per day snapshot
+                      </p>
+                      <div className="grid grid-cols-2 gap-3" data-testid="per-day-snapshot">
+                        {[
+                          {
+                            label: "Accommodation",
+                            sublabel: "per night",
+                            value: trip.result.suggestedNightly,
+                            color: "text-chart-1",
+                          },
+                          {
+                            label: "Tickets & Activities",
+                            sublabel: "per day (est.)",
+                            value: trip.input.days > 0 ? trip.result.tickets / trip.input.days : 0,
+                            color: "text-chart-3",
+                          },
+                          {
+                            label: "Food",
+                            sublabel: "per day",
+                            value: trip.result.suggestedDailyFood,
+                            color: "text-chart-2",
+                          },
+                          {
+                            label: "Extras",
+                            sublabel: "per day (est.)",
+                            value: trip.input.days > 0 ? trip.result.extras / trip.input.days : 0,
+                            color: "text-chart-4",
+                          },
+                        ].map(({ label, sublabel, value, color }) => (
+                          <div
+                            key={label}
+                            className="bg-muted/40 rounded-lg px-3 py-2.5"
+                            data-testid={`snapshot-${label.toLowerCase().replace(/\s+/g, "-")}`}
+                          >
+                            <p className={`text-base font-bold tabular-nums ${color}`}>
+                              ${fmt(value)}
+                            </p>
+                            <p className="text-xs text-foreground font-medium leading-tight mt-0.5">
+                              {label}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{sublabel}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
