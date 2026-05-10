@@ -172,6 +172,16 @@ function Home() {
                 )}
               </p>
             )}
+            <a
+              href={`https://www.google.com/maps/search/${encodeURIComponent(heroDestination ?? "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 mt-4 text-xs text-white/60 hover:text-white/90 transition-colors border border-white/25 hover:border-white/50 rounded-full px-3 py-1.5 backdrop-blur-sm"
+              data-testid="link-view-on-map"
+            >
+              <MapPin className="w-3 h-3" />
+              View on map
+            </a>
           </div>
         </div>
       ) : (
