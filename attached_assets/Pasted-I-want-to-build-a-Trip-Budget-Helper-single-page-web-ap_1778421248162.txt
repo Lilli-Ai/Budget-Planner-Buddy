@@ -1,0 +1,101 @@
+I want to build a “Trip Budget Helper” single-page web app using React + TypeScript.
+The app should feel like a calm travel planning tool, not just a calculator.
+
+Please generate the full code for this app with the following structure and behavior:
+
+Hero section
+– At the top, show a hero section that reacts to the Destination.
+– Example layout:
+
+A small label with the country if known (e.g. “France” for “Paris”; otherwise show a generic label like “Your next destination”).
+
+A large title like “Planning your trip to {Destination}”.
+
+A subtitle line with “{Number of days} days - {Total budget} total budget”.
+– Use a simple hard-coded mapping from a few example destinations (e.g. Paris, Tokyo, New York, Bali) to background images or placeholder image URLs. If the destination is not recognized, show a default travel image.
+– Style this hero section so it looks like a modern travel app banner (clean, calm, with readable text over the image).
+
+Trip Details form
+– Below the hero, add a “Trip Details” section with a short description: “Enter your destination, length of stay, and total budget — we’ll suggest how to allocate it.”
+– The form should have these fields:
+
+Destination (text input)
+
+Number of Days (number input)
+
+Total Budget (number input, e.g. in USD)
+– Include a “Calculate Budget” button.
+– When the user clicks “Calculate Budget”, validate that all three fields are filled and numbers are positive.
+
+Automatic budget allocation and adjustment
+– After calculation, show an “Adjust Categories” section with this text:
+“We’ve split your budget using typical travel ratios. Edit any amount and the summary updates instantly.”
+– Use the following default allocation of the total budget:
+
+Accommodation: 40% of total
+
+Tickets & Activities: 30% of total
+
+Food: 20% of total
+
+Extras (transport, souvenirs, emergencies): 10% of total
+– From this allocation and the number of days, compute:
+
+suggested nightly accommodation cost = accommodationBudget / days
+
+suggested daily food budget = foodBudget / days
+– Show for each category:
+
+the category name,
+
+its current amount (editable number input),
+
+the default percentage label (e.g. “(default 40%)”),
+
+where relevant, a small hint like “~$X / night” for Accommodation and “~$Y / day” for Food based on current values.
+– If the user edits any category amount, update the totals and percentages accordingly in real time. You can allow the sum to differ from the original total budget, but the “Total Budget” summary should always reflect the current sum of all four categories.
+
+Budget Summary
+– Show a “Budget Summary” block that includes:
+
+The destination, e.g. “Budget Summary for {Destination}”
+
+The total budget (sum of all categories, formatted as currency)
+
+The average cost per day = total / days
+
+A breakdown listing each category with its amount and percentage of the total (e.g. “Accommodation $2,000.00 (40.0%)”).
+– Keep the layout similar to:
+Total Budget
+{total}
+{perDay} per day on average
+Accommodation {amount} ({percent}%)
+Tickets & Activities {amount} ({percent}%)
+Food {amount} ({percent}%)
+Extras {amount} ({percent}%)
+
+Insights block (rule-based tips)
+– Add an “Insights” section with a small heading like “Insights” and a “Suggestion” subtitle.
+– Implement a few simple rule-based hints, for example:
+
+If Accommodation > 50% of total → suggest that accommodation is taking a large share and the user could look for cheaper options or shorter stay.
+
+If Extras < 5% of total → suggest adding more to Extras as a safety buffer for unexpected costs.
+
+If Tickets & Activities > 40% of total → suggest balancing activities with some free or low-cost options.
+– Show only 1–2 of the most relevant suggestions based on the current allocation.
+
+AI Travel Companion (placeholder)
+– Add a section titled “AI Travel Companion” with a short description like:
+“Get personalized suggestions based on your destination and budget breakdown.”
+– Include a “Get AI Suggestions” button.
+– When clicked, call an async placeholder function (e.g. getAiSuggestions) that returns 2–3 hard-coded or randomly chosen tips (strings) and display them as a small list under the button.
+– Do not connect to any real API for now; I will later replace this placeholder with a real LLM API call.
+
+Technical details
+– Implement this as a clean React + TypeScript single-page app.
+– Use functional components and hooks (useState, possibly useEffect) for state management.
+– Keep the calculation logic for totals and percentages in TypeScript in a separate helper function or utility where possible, so it is easy to understand and test.
+– Include basic but clear styling (CSS or styled-components) so that sections are visually separated and the overall look is calm and modern (like a travel planning app).
+
+Please provide the complete code (React + TypeScript + styles) that I can copy into a new Replit project and run.

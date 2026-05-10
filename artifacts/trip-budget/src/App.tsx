@@ -128,14 +128,24 @@ function Home() {
   }
 
   const ruleTips = trip ? getRuleTips(trip.result, trip.input.days) : [];
-  const destInfo = trip ? getDestinationInfo(trip.input.destination) : null;
+
+  // Watch live form values for the reactive hero
+  const liveDestination = form.watch("destination");
+  const liveDays = form.watch("days");
+  const liveBudget = form.watch("totalBudget");
+
+  const heroDestination = trip ? trip.input.destination : liveDestination;
+  const heroDays = trip ? trip.input.days : liveDays;
+  const heroBudget = trip ? trip.result.totalBudget : liveBudget;
+  const destInfo = getDestinationInfo(heroDestination || "");
+  const hasDestination = heroDestination && heroDestination.trim().length > 0;
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground">
-      {/* Hero */}
-      {trip && destInfo ? (
+      {/* Hero — always visible, reacts to destination field in real time */}
+      {hasDestination ? (
         <div
-          className="relative h-72 md:h-96 bg-cover bg-center flex items-end"
+          className="relative h-72 md:h-96 bg-cover bg-center flex items-end transition-all duration-500"
           style={{ backgroundImage: `url(${destInfo.imageUrl})` }}
           data-testid="hero-section"
         >
@@ -149,13 +159,19 @@ function Home() {
               className="text-3xl md:text-5xl font-bold text-white leading-tight font-serif"
               data-testid="hero-title"
             >
-              Planning your trip to {trip.input.destination}
+              Planning your trip to {heroDestination}
             </h1>
-            <p className="text-white/60 mt-2 text-sm">
-              {trip.input.days} day{trip.input.days !== 1 ? "s" : ""}
-              &nbsp;&bull;&nbsp;
-              <span data-testid="hero-total-budget">${fmt(trip.result.totalBudget)}</span> total budget
-            </p>
+            {(heroDays > 0 || heroBudget > 0) && (
+              <p className="text-white/60 mt-2 text-sm" data-testid="hero-subtitle">
+                {heroDays > 0 && (
+                  <>{heroDays} day{heroDays !== 1 ? "s" : ""}</>
+                )}
+                {heroDays > 0 && heroBudget > 0 && <>&nbsp;&mdash;&nbsp;</>}
+                {heroBudget > 0 && (
+                  <span data-testid="hero-total-budget">${fmt(heroBudget)} total budget</span>
+                )}
+              </p>
+            )}
           </div>
         </div>
       ) : (

@@ -1,38 +1,58 @@
 import { BudgetResult } from "./calculations";
 
+interface Tip {
+  priority: number;
+  text: string;
+}
+
 export function getRuleTips(result: BudgetResult, days: number): string[] {
-  const tips: string[] = [];
+  const candidates: Tip[] = [];
 
   if (result.accommodationPct > 50) {
-    tips.push(
-      "Accommodation is taking more than half your budget. Consider hostels, guesthouses, or vacation rentals to bring this down."
-    );
+    candidates.push({
+      priority: 1,
+      text: "Accommodation is taking more than half your budget. Consider hostels, guesthouses, or vacation rentals to bring the cost down.",
+    });
+  }
+  if (result.extrasPct < 5) {
+    candidates.push({
+      priority: 2,
+      text: "Your extras buffer is very slim. Pad it a little — local transport, small purchases, and surprises add up faster than expected.",
+    });
+  }
+  if (result.ticketsPct > 40) {
+    candidates.push({
+      priority: 3,
+      text: "Tickets & Activities are a large share of the budget. Balance paid attractions with free options like parks, markets, and neighbourhoods.",
+    });
   }
   if (result.foodPct > 40) {
-    tips.push(
-      "Food is a large share of this budget. Local markets, street food, and cooking some meals yourself can significantly reduce costs."
-    );
-  }
-  if (result.extras < result.totalBudget * 0.05) {
-    tips.push(
-      "Your extras budget is very slim. Set aside more for local transport, unexpected costs, and small purchases — they add up quickly."
-    );
+    candidates.push({
+      priority: 4,
+      text: "Food costs are high relative to the total. Local street food and markets can cut this significantly without sacrificing the experience.",
+    });
   }
   if (result.totalBudget > 3000) {
-    tips.push(
-      "For a trip of this size, travel insurance is worth the investment to protect against cancellations and emergencies."
-    );
+    candidates.push({
+      priority: 5,
+      text: "For a trip of this size, travel insurance is worth the investment to protect against cancellations and emergencies.",
+    });
   }
   if (result.avgPerDay > 0 && result.avgPerDay < 50) {
-    tips.push(
-      "Great value trip — you're keeping daily spending very manageable. This leaves room for spontaneous experiences."
-    );
+    candidates.push({
+      priority: 6,
+      text: "Great value trip — keeping daily spending this low leaves room for spontaneous experiences along the way.",
+    });
   }
   if (days > 14) {
-    tips.push(
-      "Staying more than two weeks? Look for weekly or monthly accommodation rates — they're often 20–30% cheaper per night."
-    );
+    candidates.push({
+      priority: 7,
+      text: "Staying more than two weeks? Weekly or monthly accommodation rates are often 20–30% cheaper per night.",
+    });
   }
 
-  return tips;
+  return candidates
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, 2)
+    .map((t) => t.text);
 }
