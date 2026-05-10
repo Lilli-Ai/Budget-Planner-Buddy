@@ -1,43 +1,67 @@
 export interface TripInput {
   destination: string;
   days: number;
-  nightlyAccommodation: number;
-  dailyFood: number;
-  ticketsCost: number;
+  totalBudget: number;
+}
+
+export const DEFAULT_ALLOCATION_PCT = {
+  accommodation: 40,
+  tickets: 30,
+  food: 20,
+  extras: 10,
+};
+
+export interface CategoryAllocation {
+  accommodation: number;
+  tickets: number;
+  food: number;
   extras: number;
 }
 
 export interface BudgetResult {
-  totalAccommodation: number;
-  totalFood: number;
   totalBudget: number;
   avgPerDay: number;
+  accommodation: number;
+  tickets: number;
+  food: number;
+  extras: number;
   accommodationPct: number;
-  foodPct: number;
   ticketsPct: number;
+  foodPct: number;
   extrasPct: number;
+  suggestedNightly: number;
+  suggestedDailyFood: number;
 }
 
-export function calculateBudget(input: TripInput): BudgetResult {
-  const totalAccommodation = input.days * input.nightlyAccommodation;
-  const totalFood = input.days * input.dailyFood;
-  const totalBudget = totalAccommodation + totalFood + input.ticketsCost + input.extras;
-  
-  const avgPerDay = input.days > 0 ? totalBudget / input.days : 0;
-  
-  const accommodationPct = totalBudget > 0 ? (totalAccommodation / totalBudget) * 100 : 0;
-  const foodPct = totalBudget > 0 ? (totalFood / totalBudget) * 100 : 0;
-  const ticketsPct = totalBudget > 0 ? (input.ticketsCost / totalBudget) * 100 : 0;
-  const extrasPct = totalBudget > 0 ? (input.extras / totalBudget) * 100 : 0;
+export function allocateBudget(totalBudget: number): CategoryAllocation {
+  return {
+    accommodation: (totalBudget * DEFAULT_ALLOCATION_PCT.accommodation) / 100,
+    tickets: (totalBudget * DEFAULT_ALLOCATION_PCT.tickets) / 100,
+    food: (totalBudget * DEFAULT_ALLOCATION_PCT.food) / 100,
+    extras: (totalBudget * DEFAULT_ALLOCATION_PCT.extras) / 100,
+  };
+}
+
+export function calculateFromAllocation(
+  days: number,
+  allocation: CategoryAllocation
+): BudgetResult {
+  const { accommodation, tickets, food, extras } = allocation;
+  const total = accommodation + tickets + food + extras;
+  const avgPerDay = days > 0 ? total / days : 0;
 
   return {
-    totalAccommodation,
-    totalFood,
-    totalBudget,
+    totalBudget: total,
     avgPerDay,
-    accommodationPct,
-    foodPct,
-    ticketsPct,
-    extrasPct,
+    accommodation,
+    tickets,
+    food,
+    extras,
+    accommodationPct: total > 0 ? (accommodation / total) * 100 : 0,
+    ticketsPct: total > 0 ? (tickets / total) * 100 : 0,
+    foodPct: total > 0 ? (food / total) * 100 : 0,
+    extrasPct: total > 0 ? (extras / total) * 100 : 0,
+    suggestedNightly: days > 0 ? accommodation / days : 0,
+    suggestedDailyFood: days > 0 ? food / days : 0,
   };
 }
