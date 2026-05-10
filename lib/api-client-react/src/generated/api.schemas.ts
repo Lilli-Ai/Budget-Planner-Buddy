@@ -8,3 +8,39 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface BudgetSummaryInput {
+  /** Trip destination */
+  destination: string;
+  /** Number of days */
+  days: number;
+  /** Total trip budget in USD */
+  totalBudget: number;
+  /** Total accommodation cost */
+  accommodation: number;
+  /** Total food cost */
+  food: number;
+  /** Total ticket cost */
+  tickets: number;
+  /** Extra expenses */
+  extras: number;
+  /** Accommodation as % of total budget */
+  accommodationPct: number;
+  /** Food as % of total budget */
+  foodPct: number;
+  /** Tickets as % of total budget */
+  ticketsPct: number;
+  /** Extras as % of total budget */
+  extrasPct: number;
+  /** Average cost per day */
+  avgPerDay: number;
+}
+
+export interface BudgetAiTipsResult {
+  /** 2-3 practical budget optimization tips */
+  tips: string[];
+}
+
+export interface ApiError {
+  error: string;
+}

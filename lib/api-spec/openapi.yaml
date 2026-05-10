@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: budget
+    description: Trip budget AI tips
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /budget/ai-tips:
+    post:
+      operationId: getBudgetAiTips
+      tags: [budget]
+      summary: Get AI-powered trip budget tips
+      description: Send a budget summary to the LLM and receive 2-3 practical optimization tips
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetSummaryInput"
+      responses:
+        "200":
+          description: AI tips returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BudgetAiTipsResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: AI call failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,72 @@ components:
           type: string
       required:
         - status
-
+    BudgetSummaryInput:
+      type: object
+      required:
+        - destination
+        - days
+        - totalBudget
+        - accommodation
+        - food
+        - tickets
+        - extras
+        - accommodationPct
+        - foodPct
+        - ticketsPct
+        - extrasPct
+        - avgPerDay
+      properties:
+        destination:
+          type: string
+          description: Trip destination
+        days:
+          type: integer
+          description: Number of days
+        totalBudget:
+          type: number
+          description: Total trip budget in USD
+        accommodation:
+          type: number
+          description: Total accommodation cost
+        food:
+          type: number
+          description: Total food cost
+        tickets:
+          type: number
+          description: Total ticket cost
+        extras:
+          type: number
+          description: Extra expenses
+        accommodationPct:
+          type: number
+          description: Accommodation as % of total budget
+        foodPct:
+          type: number
+          description: Food as % of total budget
+        ticketsPct:
+          type: number
+          description: Tickets as % of total budget
+        extrasPct:
+          type: number
+          description: Extras as % of total budget
+        avgPerDay:
+          type: number
+          description: Average cost per day
+    BudgetAiTipsResult:
+      type: object
+      required:
+        - tips
+      properties:
+        tips:
+          type: array
+          items:
+            type: string
+          description: 2-3 practical budget optimization tips
+    ApiError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ApiError,
+  BudgetAiTipsResult,
+  BudgetSummaryInput,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +107,90 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Send a budget summary to the LLM and receive 2-3 practical optimization tips
+ * @summary Get AI-powered trip budget tips
+ */
+export const getGetBudgetAiTipsUrl = () => {
+  return `/api/budget/ai-tips`;
+};
+
+export const getBudgetAiTips = async (
+  budgetSummaryInput: BudgetSummaryInput,
+  options?: RequestInit,
+): Promise<BudgetAiTipsResult> => {
+  return customFetch<BudgetAiTipsResult>(getGetBudgetAiTipsUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(budgetSummaryInput),
+  });
+};
+
+export const getGetBudgetAiTipsMutationOptions = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof getBudgetAiTips>>,
+    TError,
+    { data: BodyType<BudgetSummaryInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof getBudgetAiTips>>,
+  TError,
+  { data: BodyType<BudgetSummaryInput> },
+  TContext
+> => {
+  const mutationKey = ["getBudgetAiTips"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof getBudgetAiTips>>,
+    { data: BodyType<BudgetSummaryInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return getBudgetAiTips(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GetBudgetAiTipsMutationResult = NonNullable<
+  Awaited<ReturnType<typeof getBudgetAiTips>>
+>;
+export type GetBudgetAiTipsMutationBody = BodyType<BudgetSummaryInput>;
+export type GetBudgetAiTipsMutationError = ErrorType<ApiError>;
+
+/**
+ * @summary Get AI-powered trip budget tips
+ */
+export const useGetBudgetAiTips = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof getBudgetAiTips>>,
+    TError,
+    { data: BodyType<BudgetSummaryInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof getBudgetAiTips>>,
+  TError,
+  { data: BodyType<BudgetSummaryInput> },
+  TContext
+> => {
+  return useMutation(getGetBudgetAiTipsMutationOptions(options));
+};

@@ -14,3 +14,28 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Send a budget summary to the LLM and receive 2-3 practical optimization tips
+ * @summary Get AI-powered trip budget tips
+ */
+export const GetBudgetAiTipsBody = zod.object({
+  destination: zod.string().describe("Trip destination"),
+  days: zod.number().describe("Number of days"),
+  totalBudget: zod.number().describe("Total trip budget in USD"),
+  accommodation: zod.number().describe("Total accommodation cost"),
+  food: zod.number().describe("Total food cost"),
+  tickets: zod.number().describe("Total ticket cost"),
+  extras: zod.number().describe("Extra expenses"),
+  accommodationPct: zod.number().describe("Accommodation as % of total budget"),
+  foodPct: zod.number().describe("Food as % of total budget"),
+  ticketsPct: zod.number().describe("Tickets as % of total budget"),
+  extrasPct: zod.number().describe("Extras as % of total budget"),
+  avgPerDay: zod.number().describe("Average cost per day"),
+});
+
+export const GetBudgetAiTipsResponse = zod.object({
+  tips: zod
+    .array(zod.string())
+    .describe("2-3 practical budget optimization tips"),
+});
