@@ -201,12 +201,12 @@ function Home() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         {/* Input form */}
         <Card className="border shadow-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl font-serif">
+          <CardHeader className="border-l-[3px] border-primary pl-5 ml-px">
+            <CardTitle className="flex items-center gap-2 text-xl font-serif text-foreground">
               <Plane className="w-5 h-5 text-primary" />
               Trip Details
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-foreground/60 mt-0.5">
               Enter your destination, length of stay, and total budget — we'll suggest how to allocate it.
             </CardDescription>
           </CardHeader>
@@ -221,7 +221,7 @@ function Home() {
                   name="destination"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Destination</FormLabel>
+                      <FormLabel className="text-foreground font-medium">Destination</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Paris, Tokyo, Bali…"
@@ -238,7 +238,7 @@ function Home() {
                   name="days"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Number of Days</FormLabel>
+                      <FormLabel className="text-foreground font-medium">Number of Days</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -256,7 +256,7 @@ function Home() {
                   name="totalBudget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Total Budget (USD)</FormLabel>
+                      <FormLabel className="text-foreground font-medium">Total Budget (USD)</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -289,11 +289,11 @@ function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
               {/* Left: editable category inputs */}
               <div className="lg:col-span-2 space-y-5">
-                <div>
+                <div className="border-l-[3px] border-primary pl-3">
                   <h2 className="text-xl font-bold font-serif text-foreground mb-1">
                     Adjust Categories
                   </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-foreground/60 leading-relaxed">
                     We've split your budget using typical travel ratios. Edit any amount and the summary updates instantly.
                   </p>
                 </div>
@@ -304,34 +304,39 @@ function Home() {
                     label: "Accommodation",
                     hint: `~$${fmt(trip.result.suggestedNightly)} / night`,
                     defaultPct: "40%",
+                    dot: "bg-chart-1",
                   },
                   {
                     key: "tickets" as keyof CategoryAllocation,
                     label: "Tickets & Activities",
                     hint: null,
                     defaultPct: "30%",
+                    dot: "bg-chart-3",
                   },
                   {
                     key: "food" as keyof CategoryAllocation,
                     label: "Food",
                     hint: `~$${fmt(trip.result.suggestedDailyFood)} / day`,
                     defaultPct: "20%",
+                    dot: "bg-chart-2",
                   },
                   {
                     key: "extras" as keyof CategoryAllocation,
                     label: "Extras",
                     hint: "transport, souvenirs, emergencies",
                     defaultPct: "10%",
+                    dot: "bg-chart-4",
                   },
-                ].map(({ key, label, hint, defaultPct }) => (
+                ].map(({ key, label, hint, defaultPct, dot }) => (
                   <div key={key} className="space-y-1.5">
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex justify-between items-center">
                       <label
-                        className="text-sm font-medium text-foreground"
+                        className="text-sm font-medium text-foreground flex items-center gap-1.5"
                         htmlFor={`input-category-${key}`}
                       >
+                        <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dot}`} />
                         {label}
-                        <span className="ml-1.5 text-xs text-muted-foreground font-normal">
+                        <span className="text-xs text-muted-foreground font-normal">
                           (default {defaultPct})
                         </span>
                       </label>
