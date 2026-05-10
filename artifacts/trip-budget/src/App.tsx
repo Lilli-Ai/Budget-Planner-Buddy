@@ -185,16 +185,26 @@ function Home() {
           </div>
         </div>
       ) : (
-        <div className="bg-gradient-to-br from-primary/10 via-background to-background pt-16 pb-12 px-4 text-center">
-          <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-full mb-5">
-            <Compass className="w-9 h-9 text-primary" />
+        <div
+          className="relative bg-cover bg-center pt-16 pb-14 px-4 text-center overflow-hidden"
+          style={{
+            backgroundImage:
+              "url(https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&auto=format&fit=crop&q=80)",
+          }}
+        >
+          {/* Light overlay so text stays crisp */}
+          <div className="absolute inset-0 bg-white/55 backdrop-blur-[1px]" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center justify-center p-4 bg-white/70 rounded-full mb-5 shadow-sm">
+              <Compass className="w-9 h-9 text-primary" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground font-serif mb-3 drop-shadow-sm">
+              Trip Budget Helper
+            </h1>
+            <p className="text-foreground/70 text-lg max-w-xl mx-auto font-medium">
+              Tell us where you're going and how much you have. We'll handle the split.
+            </p>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground font-serif mb-3">
-            Trip Budget Helper
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Tell us where you're going and how much you have. We'll handle the split.
-          </p>
         </div>
       )}
 
